@@ -4,48 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Danger Noodle</title>
-<meta name="claude:search" content="A classic Snake arcade game played in the browser. Steer a green snake around a grassy garden grid to eat red apples, growing longer and faster with each bite, without hitting the walls or your own tail. Works with arrow keys, WASD, swipes or an on-screen d-pad, and keeps your best score.">
+<meta name="description" content="Danger Noodle — a classic Snake game. Eat apples, grow longer, don't bite your own tail.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#e9f5d8,#0f1f12);--ink:light-dark(#173a1c,#e4f2dc);--case:light-dark(#2f6b2a,#1d4a1f);--case2:light-dark(#245521,#14361a);--accent:#e8382c;--gold:#ffc83d}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;align-items:center}
-button{font:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<style>
-header{width:100%;max-width:560px;padding:20px 16px 8px;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font:400 clamp(32px,8vw,48px)/1.05 "Lilita One",sans-serif;margin:0}
-.scores{display:flex;gap:10px}
-.sc{background:var(--case);color:#fff;border-radius:12px;padding:6px 14px;text-align:center;min-width:76px}
-.sc b{display:block;font:400 26px/1.1 "Lilita One",sans-serif}
-.sc span{font-size:13px;opacity:.85}
-</style>
 <header>
   <h1>Danger Noodle</h1>
   <div class="scores">
     <div class="sc"><b id="score">0</b><span>Score</span></div>
-    <div class="sc"><b id="best">0</b><span>Best</span></div>
+    <div class="sc"><b id="best">0</b><span id="bestLbl">Best</span></div>
   </div>
 </header>
 
-<style>
-.case{width:100%;max-width:560px;padding:0 16px}
-.shell{background:linear-gradient(var(--case),var(--case2));border-radius:28px;padding:16px;box-shadow:0 10px 0 var(--case2),0 18px 40px #0003}
-.screen{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;background:#7cc456}
-canvas{display:block;width:100%;height:100%;touch-action:none}
-.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#173a1ccc;color:#fff;text-align:center;padding:20px}
-.overlay[hidden]{display:none}
-.overlay h2{font:400 clamp(30px,7vw,44px)/1.05 "Lilita One",sans-serif;margin:0}
-.overlay p{margin:0;max-width:30ch}
-.big{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 30px;font-weight:800;font-size:18px;min-height:48px;box-shadow:0 4px 0 #a31f17}
-.big:active{transform:translateY(3px);box-shadow:0 1px 0 #a31f17}
-</style>
 <main class="case">
   <div class="shell">
     <div class="screen">
@@ -53,20 +25,16 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
       <div class="overlay" id="ov">
         <h2 id="ovT">Danger Noodle</h2>
         <p id="ovP">Eat the apples, grow longer. Don't bite the walls or your own tail.</p>
+        <div class="levels" id="levels" role="radiogroup" aria-label="Difficulty">
+          <button class="lvl" data-l="easy" role="radio">Easy</button>
+          <button class="lvl" data-l="medium" role="radio">Medium</button>
+          <button class="lvl" data-l="hard" role="radio">Hard</button>
+        </div>
+        <p class="hint" id="hint"></p>
         <button class="big" id="go">Play</button>
       </div>
     </div>
 
-<style>
-.pad{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;flex-wrap:wrap}
-.dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:4px}
-.dpad button{background:#173a1c;color:#fff;border:0;border-radius:12px;font-size:22px;box-shadow:0 4px 0 #0a1f0d}
-.dpad button:active{transform:translateY(3px);box-shadow:0 1px 0 #0a1f0d}
-.u{grid-area:1/2}.l{grid-area:2/1}.r{grid-area:2/3}.d{grid-area:3/2}
-.side{display:flex;flex-direction:column;gap:10px;align-items:flex-end;color:#e4f2dc;font-size:14px;text-align:right}
-.pill{background:var(--gold);color:#173a1c;border:0;border-radius:999px;padding:10px 22px;font-weight:800;min-height:44px;box-shadow:0 4px 0 #b88a12}
-.pill:active{transform:translateY(3px);box-shadow:0 1px 0 #b88a12}
-</style>
     <div class="pad">
       <div class="dpad" aria-label="Direction pad">
         <button class="u" data-d="0,-1" aria-label="Up">▲</button>
@@ -81,109 +49,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     </div>
   </div>
 </main>
-<div style="height:28px"></div>
 
-<script>
-{
-const N=20, cv=document.getElementById('cv'), x=cv.getContext('2d'), C=cv.width/N;
-const $=id=>document.getElementById(id);
-let snake,dir,queue,apple,score,best=0,speed,timer=null,state='idle',pops=[];
-try{best=+localStorage.getItem('snakeBest')||0}catch(e){}
-$('best').textContent=best;
-
-function reset(){
-  snake=[{x:6,y:10},{x:5,y:10},{x:4,y:10}];
-  dir={x:1,y:0};queue=[];score=0;speed=140;pops=[];
-  $('score').textContent=0;placeApple();
-}
-function placeApple(){
-  do{apple={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}
-  while(snake.some(s=>s.x===apple.x&&s.y===apple.y));
-}
-function turn(dx,dy){
-  if(state!=='play')return;
-  const last=queue.length?queue[queue.length-1]:dir;
-  if(dx===-last.x&&dy===-last.y)return;
-  if(dx===last.x&&dy===last.y)return;
-  if(queue.length<3)queue.push({x:dx,y:dy});
-}
-function step(){
-  if(queue.length)dir=queue.shift();
-  const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
-  if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.slice(0,-1).some(s=>s.x===h.x&&s.y===h.y))return over();
-  snake.unshift(h);
-  if(h.x===apple.x&&h.y===apple.y){
-    score++;$('score').textContent=score;
-    pops.push({x:apple.x,y:apple.y,t:0});
-    placeApple();
-    if(speed>60){speed-=5;loop()}
-  }else snake.pop();
-  draw();
-}
-function loop(){clearInterval(timer);timer=setInterval(step,speed)}
-function start(){reset();state='play';$('ov').hidden=true;$('pause').textContent='Pause';draw();loop()}
-function over(){
-  clearInterval(timer);state='over';
-  const nb=score>best;
-  if(nb){best=score;$('best').textContent=best;try{localStorage.setItem('snakeBest',best)}catch(e){}}
-  $('ovT').textContent=nb?'New best!':'Game over';
-  $('ovP').textContent='You ate '+score+' apple'+(score===1?'':'s')+'.';
-  $('go').textContent='Play again';$('ov').hidden=false;$('go').focus();
-}
-function pause(){
-  if(state==='play'){clearInterval(timer);state='paused';$('pause').textContent='Resume';
-    $('ovT').textContent='Paused';$('ovP').textContent='Take a breather.';$('go').textContent='Resume';$('ov').hidden=false}
-  else if(state==='paused'){state='play';$('pause').textContent='Pause';$('ov').hidden=true;loop()}
-}
-
-function rr(px,py,w,h,r){x.beginPath();x.roundRect(px,py,w,h,r);x.fill()}
-function draw(){
-  for(let i=0;i<N;i++)for(let j=0;j<N;j++){x.fillStyle=(i+j)%2?'#7cc456':'#86ce5e';x.fillRect(i*C,j*C,C,C)}
-  // apple
-  const ax=apple.x*C+C/2, ay=apple.y*C+C/2;
-  x.fillStyle='#0003';x.beginPath();x.ellipse(ax,ay+C*.38,C*.32,C*.1,0,0,7);x.fill();
-  x.fillStyle='#e8382c';x.beginPath();x.arc(ax,ay+2,C*.38,0,7);x.fill();
-  x.fillStyle='#ff8a7a';x.beginPath();x.arc(ax-C*.13,ay-C*.06,C*.1,0,7);x.fill();
-  x.strokeStyle='#5a3a1a';x.lineWidth=3;x.beginPath();x.moveTo(ax,ay-C*.28);x.lineTo(ax+2,ay-C*.46);x.stroke();
-  x.fillStyle='#3f9d2f';x.beginPath();x.ellipse(ax+C*.14,ay-C*.4,C*.14,C*.07,-.5,0,7);x.fill();
-  // snake
-  snake.forEach((s,i)=>{
-    const t=i/snake.length, pad=i===0?2:3+t*3;
-    x.fillStyle=i===0?'#1f6fb8':(i%2?'#2a86d6':'#3596e6');
-    rr(s.x*C+pad,s.y*C+pad,C-pad*2,C-pad*2,C*.35);
-  });
-  const h=snake[0], hx=h.x*C+C/2, hy=h.y*C+C/2, px=-dir.y, py=dir.x;
-  [1,-1].forEach(k=>{
-    const ex=hx+px*k*C*.18+dir.x*C*.12, ey=hy+py*k*C*.18+dir.y*C*.12;
-    x.fillStyle='#fff';x.beginPath();x.arc(ex,ey,C*.13,0,7);x.fill();
-    x.fillStyle='#111';x.beginPath();x.arc(ex+dir.x*3,ey+dir.y*3,C*.06,0,7);x.fill();
-  });
-  x.strokeStyle='#e8382c';x.lineWidth=3;x.beginPath();
-  x.moveTo(hx+dir.x*C*.45,hy+dir.y*C*.45);x.lineTo(hx+dir.x*C*.7,hy+dir.y*C*.7);x.stroke();
-  // +1 pops
-  pops=pops.filter(p=>p.t<6);
-  pops.forEach(p=>{x.fillStyle='rgba(255,255,255,'+(1-p.t/6)+')';x.font='bold 22px Nunito';x.textAlign='center';
-    x.fillText('+1',p.x*C+C/2,p.y*C+C/2-p.t*5);p.t++});
-}
-
-const K={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
-document.addEventListener('keydown',e=>{
-  if(K[e.key]){e.preventDefault();turn(...K[e.key])}
-  else if(e.key===' '){e.preventDefault();state==='idle'||state==='over'?start():pause()}
-  else if(e.key==='Enter'&&(state==='idle'||state==='over'))start();
-});
-document.querySelectorAll('.dpad button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();turn(...b.dataset.d.split(',').map(Number))}));
-$('go').addEventListener('click',()=>state==='paused'?pause():start());
-$('pause').addEventListener('click',()=>{if(state==='play'||state==='paused')pause()});
-let sx,sy;
-cv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-cv.addEventListener('touchend',e=>{
-  const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
-  if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;
-  Math.abs(dx)>Math.abs(dy)?turn(Math.sign(dx),0):turn(0,Math.sign(dy));
-});
-reset();draw();
-}
-</script>
+<script src="script.js"></script>
 </body>
 </html>

@@ -73,6 +73,21 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .overlay h2 { font: 400 clamp(30px, 7vw, 44px)/1.05 "Lilita One", sans-serif; margin: 0; }
 .overlay p { margin: 0; max-width: 30ch; }
 
+/* ---------- Difficulty picker ---------- */
+.levels { display: flex; gap: 6px; background: #0003; padding: 5px; border-radius: 999px; }
+.lvl {
+  background: transparent;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  min-height: 44px;
+  font-weight: 800;
+}
+.lvl[aria-checked="true"] { background: var(--gold); color: #173a1c; }
+.levels[hidden], .hint:empty { display: none; }
+.hint { font-size: 14px; opacity: .85; }
+
 .big {
   background: var(--accent);
   color: #fff;
