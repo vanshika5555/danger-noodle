@@ -9,8 +9,8 @@ const $ = id => document.getElementById(id);
 // start: ms per tick at the start · step: ms faster per apple · min: fastest it gets
 // wrap: snake passes through walls · rocks: obstacles on the board
 const LEVELS = {
-  easy:   { name: 'Easy',   start: 170, step: 3, min: 100, wrap: true,  rocks: 0,
-            hint: 'Slow snake. Walls wrap around — go off one side, come back the other.' },
+  easy:   { name: 'Easy',   start: 190, step: 2, min: 120, wrap: false, rocks: 0,
+            hint: 'Slow snake that speeds up gently. Walls are deadly.' },
   medium: { name: 'Medium', start: 140, step: 5, min: 70,  wrap: false, rocks: 0,
             hint: 'Classic rules. Walls are deadly.' },
   hard:   { name: 'Hard',   start: 100, step: 6, min: 50,  wrap: false, rocks: 8,

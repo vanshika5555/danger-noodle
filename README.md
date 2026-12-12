@@ -15,7 +15,7 @@ A classic Snake game in plain HTML, CSS and JavaScript. No engine, no libraries,
 - Eat the apples to grow; the snake gets faster with every bite
 - Don't hit the walls or your own tail
 - Pick Easy, Medium or Hard before you start (or press 1, 2, 3)
-  - **Easy:** slow snake, walls wrap around
+  - **Easy:** slow snake that speeds up gently
   - **Medium:** classic rules, walls are deadly
   - **Hard:** fast snake, deadly walls and rocks on the board
 - Space pauses; your best score for each level is saved in the browser
@@ -27,7 +27,7 @@ Just open `index.html` in a browser.
 - A `<canvas>` with a 20×20 grid, redrawn every tick with the Canvas 2D API
 - A game loop (`setInterval`) moves the snake one cell per tick and checks for collisions and apples
 - Turn presses are queued so quick double-taps aren't lost or able to reverse the snake into itself
-- Each level is a small config (start speed, speed-up per apple, top speed, wall wrap, rocks)
+- Each level is a small config (start speed, speed-up per apple, top speed, rocks)
 - Best score per level is kept in `localStorage`
 
 ## Files
